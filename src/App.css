@@ -1,0 +1,21 @@
+#root {
+  min-height: 100dvh;
+}
+
+.app-transition {
+  transition: color 160ms ease-out, background-color 160ms ease-out, border-color 160ms ease-out, opacity 160ms ease-out, transform 160ms ease-out;
+}
+
+.lesson-copy p + p {
+  margin-top: 1rem;
+}
+
+.lesson-copy li + li {
+  margin-top: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-transition {
+    transition: none;
+  }
+}

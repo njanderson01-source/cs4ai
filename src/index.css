@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Primitive palette */
+    --paper-0: 1 0 0;
+    --paper-50: 0.992 0.001 95;
+    --paper-100: 0.968 0.003 95;
+    --ink-900: 0.235 0.012 90;
+    --ink-700: 0.36 0.015 90;
+    --ink-500: 0.49 0.012 90;
+    --blue-50: 0.96 0.018 250;
+    --blue-600: 0.51 0.19 257;
+    --blue-700: 0.43 0.17 257;
+    --green-50: 0.96 0.025 150;
+    --green-700: 0.43 0.11 150;
+    --red-50: 0.97 0.018 25;
+    --red-700: 0.47 0.16 25;
+    --amber-50: 0.97 0.035 90;
+    --amber-800: 0.42 0.08 70;
+
+    /* Semantic tokens */
+    --background: var(--paper-50);
+    --foreground: var(--ink-900);
+    --card: var(--paper-0);
+    --card-foreground: var(--ink-900);
+    --popover: var(--paper-0);
+    --popover-foreground: var(--ink-900);
+    --primary: var(--blue-600);
+    --primary-foreground: var(--paper-0);
+    --secondary: var(--blue-50);
+    --secondary-foreground: var(--blue-700);
+    --muted: var(--paper-100);
+    --muted-foreground: var(--ink-700);
+    --accent: var(--blue-50);
+    --accent-foreground: var(--blue-700);
+    --destructive: var(--red-700);
+    --destructive-foreground: var(--paper-0);
+    --border: 0.89 0.008 95;
+    --input: 0.82 0.012 95;
+    --ring: var(--blue-600);
+    --radius: 1rem;
+    --sidebar-background: var(--paper-0);
+    --sidebar-foreground: var(--ink-900);
+    --sidebar-primary: var(--blue-600);
+    --sidebar-primary-foreground: var(--paper-0);
+    --sidebar-accent: var(--blue-50);
+    --sidebar-accent-foreground: var(--blue-700);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--blue-600);
+
+    /* Component tokens */
+    --surface: var(--paper-0);
+    --surface-subtle: var(--paper-100);
+    --success-surface: var(--green-50);
+    --success-text: var(--green-700);
+    --error-surface: var(--red-50);
+    --error-text: var(--red-700);
+    --warning-surface: var(--amber-50);
+    --warning-text: var(--amber-800);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply m-0 bg-background font-sans text-foreground antialiased;
+    min-width: 320px;
+    min-height: 100dvh;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display font-bold;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  button, a, input, textarea, select, summary {
+    @apply focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/30 focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+
+  button, [role='button'], summary {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  ::selection {
+    background: oklch(var(--blue-50));
+    color: oklch(var(--ink-900));
+  }
+}
+
+@layer utilities {
+  .reading-measure {
+    max-width: 70ch;
+  }
+
+  .tap-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .status-success {
+    background: oklch(var(--success-surface));
+    color: oklch(var(--success-text));
+  }
+
+  .status-error {
+    background: oklch(var(--error-surface));
+    color: oklch(var(--error-text));
+  }
+
+  .status-warning {
+    background: oklch(var(--warning-surface));
+    color: oklch(var(--warning-text));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
