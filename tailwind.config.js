@@ -50,11 +50,12 @@ module.exports = {
         },
       },
       fontFamily: {
-        sans: ['Figtree', 'sans-serif'],
-        display: ['Plus Jakarta Sans', 'Figtree', 'sans-serif'],
+        sans: ['Outfit', 'Figtree', 'sans-serif'],
+        display: ['Outfit', 'Figtree', 'sans-serif'],
       },
       borderRadius: {
-        xl: 'calc(var(--radius) + 4px)',
+        '2xl': '1.75rem',
+        xl: 'var(--radius)',
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',

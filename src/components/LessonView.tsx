@@ -8,9 +8,9 @@ import type { Lesson } from '@/types/learning'
 
 function LessonSection({ number, title, children }: { number: number; title: string; children: ReactNode }) {
   return (
-    <section className="border-b border-border py-7 last:border-b-0" aria-labelledby={`lesson-section-${number}`}>
+    <section className="mt-4 rounded-2xl bg-white p-5 shadow-[0_10px_30px_-12px_rgb(18_30_46/0.45)] sm:p-7" aria-labelledby={`lesson-section-${number}`}>
       <h2 id={`lesson-section-${number}`} className="mb-4 text-xl sm:text-2xl">
-        <span className="mr-2 text-primary">{number}.</span>{' '}{title}
+        <span className="mr-2 inline-block h-8 min-w-8 rounded-full pill-lime px-2 text-center align-middle text-base leading-8">{number}.</span>{' '}{title}
       </h2>
       <div className="lesson-copy reading-measure">{children}</div>
     </section>
@@ -68,13 +68,13 @@ export function LessonView({
 
   return (
     <article>
-      <header className="border-b border-border pb-7">
+      <header className="pb-3">
         <p className="font-semibold text-primary">{lesson.moduleNumber ? `Module ${lesson.moduleNumber} · ` : ''}{lesson.stage}</p>
-        <h1 className="mt-2 text-3xl sm:text-4xl">Lesson {lesson.number}: {lesson.title}</h1>
+        <h1 className="mt-2 text-[2.1rem] leading-[1.15] sm:text-5xl">Lesson {lesson.number}: {lesson.title}</h1>
         <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
           <span className="inline-flex items-center gap-1.5"><Clock3 size={17} aria-hidden="true" /> {lesson.minutes} minutes</span>
           <span>Last checked: {lesson.lastChecked}</span>
-          {completed && <span className="inline-flex items-center gap-1.5 font-semibold text-[#176734]"><CheckCircle2 size={17} aria-hidden="true" /> Completed</span>}
+          {completed && <span className="inline-flex items-center gap-1.5 font-semibold rounded-full pill-lime px-3 py-1"><CheckCircle2 size={17} aria-hidden="true" /> Completed</span>}
         </div>
         <p className="reading-measure mt-4 font-medium"><strong>AI evaluator relevance:</strong> {lesson.relevance}</p>
         {queuedForReview && (
@@ -114,7 +114,7 @@ export function LessonView({
       </LessonSection>
 
       <LessonSection number={6} title={`Try it — ${lesson.tryIt.title}`}>
-        <p className={`mb-4 inline-flex rounded-full px-3 py-1 text-sm font-semibold ${lesson.tryIt.label === 'In-app simulation' ? 'status-warning' : 'bg-secondary text-secondary-foreground'}`}>
+        <p className={`mb-4 inline-flex rounded-full px-3 py-1 text-sm font-semibold ${lesson.tryIt.label === 'In-app simulation' ? 'status-warning' : 'pill-lime'}`}>
           {lesson.tryIt.label}
         </p>
         <ol className="list-decimal space-y-2 pl-6">
@@ -153,7 +153,7 @@ export function LessonView({
         </div>
         <button
           type="button"
-          className="app-transition tap-target mt-6 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground hover:bg-[#0053bd] disabled:opacity-45"
+          className="app-transition tap-target mt-6 rounded-full bg-primary px-6 py-3 font-semibold text-[#F4F6F7] hover:bg-[#22344a] disabled:opacity-45"
           disabled={!allChecked}
           onClick={complete}
         >
@@ -176,7 +176,7 @@ export function LessonView({
         <p className="mb-4">These cards enter your daily review queue when you complete the lesson.</p>
         <div className="grid gap-3">
           {lesson.recallCards.map((card) => (
-            <details key={card.id} className="rounded-xl border border-border bg-white p-4">
+            <details key={card.id} className="rounded-2xl bg-white p-4">
               <summary className="min-h-11 font-semibold">{card.front}</summary>
               <p className="mt-3 border-t border-border pt-3">{card.back}</p>
             </details>
@@ -184,7 +184,7 @@ export function LessonView({
         </div>
       </LessonSection>
 
-      <section className="py-7" aria-labelledby="lesson-sources">
+      <section className="mt-4 rounded-2xl bg-white p-5 sm:p-7" aria-labelledby="lesson-sources">
         <h2 id="lesson-sources" className="text-xl">Sources and freshness</h2>
         <p className="mt-2 text-sm text-muted-foreground">Last checked: {lesson.lastChecked}. Source links require internet.</p>
         <ul className="mt-4 list-disc space-y-2 pl-6">

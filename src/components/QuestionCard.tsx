@@ -60,12 +60,12 @@ export function QuestionCard({
   }
 
   return (
-    <fieldset className="rounded-2xl border border-border bg-white p-5 sm:p-6" data-question-id={question.id}>
-      <legend className="px-2 font-display text-lg font-bold text-foreground">
+    <fieldset className="rounded-2xl bg-white p-5 sm:p-6" data-question-id={question.id}>
+      <legend className="float-left mb-1 w-full font-display text-lg font-semibold text-foreground">
         <span className="mr-2 text-primary">{number}.</span>{' '}{question.prompt}
       </legend>
 
-      <div className="mt-4 grid gap-3">
+      <div className="clear-both grid gap-3 pt-4">
         {question.options.map((option, index) => {
           const isSelected = selected === index
           const isCorrectOption = checked && index === question.correctIndex
@@ -79,12 +79,12 @@ export function QuestionCard({
                   : isWrongSelection
                     ? 'border-transparent status-error'
                     : isSelected
-                      ? 'border-primary bg-secondary'
-                      : 'border-border bg-white hover:border-primary'
+                      ? 'border-[#121E2E] border-2 pill-lime font-medium'
+                      : 'border-[#AAB4BA] bg-[#F0F1F1] hover:border-[#121E2E]'
               } ${disabled ? 'cursor-default' : 'cursor-pointer'}`}
             >
               <input
-                className="mt-1.5 h-5 w-5 shrink-0 accent-[#0064e6]"
+                className="mt-1.5 h-5 w-5 shrink-0 accent-[#121E2E]"
                 type="radio"
                 name={question.id}
                 value={index}
@@ -104,7 +104,7 @@ export function QuestionCard({
       {showCheckButton && !checked && (
         <button
           type="button"
-          className="app-transition tap-target mt-5 rounded-full bg-primary px-6 py-2.5 font-semibold text-primary-foreground hover:bg-[#0053bd] disabled:opacity-45"
+          className="app-transition tap-target mt-5 rounded-full bg-primary px-6 py-2.5 font-semibold text-primary-foreground hover:bg-[#22344a] disabled:opacity-45"
           disabled={!answered}
           onClick={onCheck}
         >

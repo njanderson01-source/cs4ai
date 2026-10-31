@@ -35,9 +35,9 @@ export function AssessmentView({ assessment, lessons, attempts, eyebrow = 'Final
 
   return (
     <article>
-      <header className="border-b border-border pb-7">
+      <header className="pb-4">
         <p className="font-semibold text-primary">{eyebrow}</p>
-        <h1 className="mt-2 text-3xl sm:text-4xl">{assessment.title}</h1>
+        <h1 className="mt-2 text-[2.5rem] leading-[1.1] sm:text-6xl">{assessment.title}</h1>
         <div className="mt-4 flex flex-wrap gap-3 text-sm text-muted-foreground">
           <span className="inline-flex items-center gap-1.5"><Clock3 size={17} aria-hidden="true" /> {assessment.minutes} minutes</span>
           <span>{assessment.questions.length} scored tasks</span>
@@ -98,11 +98,11 @@ export function AssessmentView({ assessment, lessons, attempts, eyebrow = 'Final
       </div>
 
       {!result && (
-        <div className="sticky bottom-4 z-10 mt-7 rounded-2xl border border-border bg-white p-4 shadow-lg">
+        <div className="sticky bottom-4 z-10 mt-7 rounded-2xl bg-white p-4 shadow-lg">
           <p className="text-sm text-muted-foreground" aria-live="polite">{answeredCount} of {assessment.questions.length} answered</p>
           <button
             type="button"
-            className="app-transition tap-target mt-2 w-full rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground hover:bg-[#0053bd] disabled:opacity-45"
+            className="app-transition tap-target mt-2 w-full rounded-full pill-lime px-6 py-3 font-semibold shadow-md hover:brightness-105 disabled:opacity-45"
             disabled={!allAnswered}
             onClick={submit}
           >

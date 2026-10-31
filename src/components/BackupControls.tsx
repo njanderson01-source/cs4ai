@@ -45,9 +45,9 @@ export function BackupControls({ progress, saveFailed, onImport }: BackupControl
 
   return (
     <div>
-      <header className="border-b border-border pb-7">
+      <header className="pb-4">
         <p className="font-semibold text-primary">Local progress</p>
-        <h1 className="mt-2 text-3xl sm:text-4xl">Backup and restore</h1>
+        <h1 className="mt-2 text-[2.5rem] leading-[1.1] sm:text-6xl">Backup and restore</h1>
         <p className="reading-measure mt-4">
           Progress saves automatically in this browser on this device. It does not sync between your phone and laptop. Clearing browser data can erase it, so export a backup regularly.
         </p>
@@ -61,7 +61,7 @@ export function BackupControls({ progress, saveFailed, onImport }: BackupControl
         <p className="reading-measure mt-3 text-muted-foreground">Download a JSON file containing completed lessons, assessment attempts, review cards, and review-queue state. No account information or secrets are included.</p>
         <button
           type="button"
-          className="app-transition tap-target mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground"
+          className="app-transition tap-target mt-5 inline-flex items-center gap-2 rounded-full pill-lime px-6 py-3 font-semibold shadow-md"
           onClick={exportBackup}
         >
           <Download size={19} aria-hidden="true" /> Export JSON backup

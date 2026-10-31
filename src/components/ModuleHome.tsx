@@ -47,20 +47,20 @@ export function ModuleHome({ module, progress, onOpenLesson, onOpenAssessment, o
 
   return (
     <div>
-      <button type="button" className="app-transition tap-target mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-white px-4 py-2 font-semibold" onClick={onOpenCourse}>
+      <button type="button" className="app-transition tap-target mb-5 inline-flex items-center gap-2 chip px-4 py-2 font-medium" onClick={onOpenCourse}>
         <ArrowLeft size={17} aria-hidden="true" /> All modules
       </button>
-      <section className="border-b border-border pb-8">
+      <section className="pb-6">
         <p className="font-semibold text-primary">AI Foundations · Module {module.number}</p>
-        <h1 className="mt-3 max-w-3xl text-4xl sm:text-5xl">{module.title}</h1>
+        <h1 className="mt-2 max-w-3xl text-[2.5rem] leading-[1.1] sm:text-6xl">{module.title}</h1>
         <p className="reading-measure mt-5 text-lg text-muted-foreground">{module.description}</p>
         <div className="mt-5 flex flex-wrap gap-3 text-sm font-semibold">
-          <span className="inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1.5 text-secondary-foreground"><Clock3 size={16} aria-hidden="true" /> {formatMinutes(totalMinutes)}</span>
-          <span className="inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1.5 text-secondary-foreground"><BookOpen size={16} aria-hidden="true" /> Beginner level</span>
+          <span className="inline-flex items-center gap-2 chip px-3 py-1.5"><Clock3 size={16} aria-hidden="true" /> {formatMinutes(totalMinutes)}</span>
+          <span className="inline-flex items-center gap-2 chip px-3 py-1.5"><BookOpen size={16} aria-hidden="true" /> Beginner level</span>
         </div>
         <button
           type="button"
-          className="app-transition tap-target mt-7 rounded-full bg-primary px-7 py-3 font-semibold text-primary-foreground hover:bg-[#0053bd]"
+          className="app-transition tap-target mt-7 rounded-full pill-lime px-7 py-3 font-semibold shadow-md hover:brightness-105"
           onClick={continueModule}
         >
           {completedCount === 0 ? 'Start Lesson 1' : nextLesson ? `Continue Lesson ${nextLesson.number}` : 'Continue to assessment'}
@@ -68,12 +68,12 @@ export function ModuleHome({ module, progress, onOpenLesson, onOpenAssessment, o
         <p className="mt-4 text-sm text-muted-foreground">This module works offline after the first app load. External source links require internet.</p>
       </section>
 
-      <section className="grid gap-4 border-b border-border py-7 sm:grid-cols-3" aria-label="Module progress summary">
+      <section className="grid gap-4 py-4 sm:grid-cols-3" aria-label="Module progress summary">
         <div className="rounded-2xl bg-white p-5">
           <p className="text-sm font-semibold text-muted-foreground">Lessons completed</p>
           <p className="mt-1 font-display text-3xl font-bold">{completedCount} / {lessons.length}</p>
-          <div className="mt-3 h-2 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={completion} aria-valuemin={0} aria-valuemax={100} aria-label="Lesson completion">
-            <div className="h-full rounded-full bg-primary" style={{ width: `${completion}%` }} />
+          <div className="mt-3 h-3 overflow-hidden rounded-full bg-[#121E2E]" role="progressbar" aria-valuenow={completion} aria-valuemin={0} aria-valuemax={100} aria-label="Lesson completion">
+            <div className="h-full rounded-full bg-[#E7E900] outline outline-1 outline-[#121E2E]" style={{ width: `${completion}%` }} />
           </div>
         </div>
         <div className="rounded-2xl bg-white p-5">
@@ -94,7 +94,7 @@ export function ModuleHome({ module, progress, onOpenLesson, onOpenAssessment, o
           {stages.map((stage, stageIndex) => (
             <section key={stage} aria-labelledby={`home-stage-${module.id}-${stageIndex}`}>
               <h3 id={`home-stage-${module.id}-${stageIndex}`} className="flex items-center gap-3 text-xl">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary font-display text-sm font-bold text-primary-foreground">{stageIndex + 1}</span>
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full pill-lime font-display text-sm font-bold">{stageIndex + 1}</span>
                 {stage}
               </h3>
               <div className="mt-3 grid gap-2">
@@ -104,14 +104,14 @@ export function ModuleHome({ module, progress, onOpenLesson, onOpenAssessment, o
                       <button
                         key={item.assessment.id}
                         type="button"
-                        className="app-transition flex min-h-16 w-full items-center justify-between gap-4 rounded-xl border border-border bg-white p-4 text-left hover:border-primary"
+                        className="app-transition flex min-h-16 w-full items-center justify-between gap-4 rounded-2xl bg-white p-4 text-left hover:border-primary"
                         onClick={() => onOpenAssessment(item.assessment.id)}
                       >
                         <span>
                           <span className="block font-bold">{item.assessment.title}</span>
                           <span className="text-sm text-muted-foreground">{item.assessment.minutes} minutes · {item.assessment.passMark}% pass mark</span>
                         </span>
-                        {item.latest ? <span className="font-semibold text-primary">{item.latest.score}%</span> : <ClipboardCheck aria-hidden="true" />}
+                        {item.latest ? <span className="rounded-full bg-primary px-3 py-1 text-sm font-semibold text-[#F4F6F7]">{item.latest.score}%</span> : <ClipboardCheck aria-hidden="true" />}
                       </button>
                     ))}
                   </>
@@ -122,14 +122,14 @@ export function ModuleHome({ module, progress, onOpenLesson, onOpenAssessment, o
                       <button
                         key={lesson.id}
                         type="button"
-                        className="app-transition flex min-h-16 w-full items-center justify-between gap-4 rounded-xl border border-border bg-white p-4 text-left hover:border-primary"
+                        className="app-transition flex min-h-16 w-full items-center justify-between gap-4 rounded-2xl bg-white p-4 text-left hover:border-primary"
                         onClick={() => onOpenLesson(lesson.id)}
                       >
                         <span>
                           <span className="block font-bold">Lesson {lesson.number}: {lesson.title}</span>
                           <span className="text-sm text-muted-foreground">{lesson.minutes} minutes</span>
                         </span>
-                        {complete && <CheckCircle2 className="shrink-0 text-[#176734]" aria-label="Completed" />}
+                        {complete && <span className="inline-flex shrink-0 items-center gap-1 rounded-full pill-lime px-3 py-1 text-xs font-semibold"><CheckCircle2 size={14} aria-label="Completed" /> Done</span>}
                       </button>
                     )
                   })

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { BookOpen, CheckCircle2, ChevronLeft, ChevronRight, Download, Home, Library, RotateCcw } from 'lucide-react'
+import { ArrowLeft, BookOpen, CheckCircle2, ChevronLeft, ChevronRight, Download, Home, Library, RotateCcw } from 'lucide-react'
 import { AssessmentView } from '@/components/AssessmentView'
 import { BackupControls } from '@/components/BackupControls'
 import { CourseHome } from '@/components/CourseHome'
@@ -36,8 +36,8 @@ function NavButton({ active, onClick, children, className = '' }: NavButtonProps
       type="button"
       aria-current={active ? 'page' : undefined}
       onClick={onClick}
-      className={`app-transition tap-target rounded-xl px-4 py-2.5 text-left font-semibold ${
-        active ? 'bg-secondary text-secondary-foreground' : 'text-foreground hover:bg-muted'
+      className={`app-transition tap-target rounded-full px-4 py-2.5 text-left font-medium ${
+        active ? 'pill-lime shadow-md' : 'border border-[#DDE3E6]/60 text-foreground hover:bg-white/10'
       } ${className}`}
     >
       {children}
@@ -84,6 +84,11 @@ export default function App() {
     setView(next)
     window.scrollTo({ top: 0, behavior: 'auto' })
     window.requestAnimationFrame(() => mainRef.current?.focus({ preventScroll: true }))
+  }
+
+  function goBack() {
+    if ((view.kind === 'lesson' || view.kind === 'assessment') && currentModule) navigate({ kind: 'module', moduleId: currentModule.id })
+    else navigate({ kind: 'home' })
   }
 
   function openLesson(lessonId: string) {
@@ -187,18 +192,18 @@ export default function App() {
             onReviewLesson={openLesson}
             onMarkReviewed={markLessonReviewed}
           />
-          <nav className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6" aria-label="Lesson sequence">
+          <nav className="mt-6 flex flex-wrap items-center justify-between gap-3 pt-2" aria-label="Lesson sequence">
             {previous ? (
-              <button type="button" className="app-transition tap-target inline-flex items-center gap-2 rounded-xl border border-border bg-white px-4 py-2 font-semibold" onClick={() => openLesson(previous.id)}>
+              <button type="button" className="app-transition tap-target inline-flex items-center gap-2 chip px-5 py-2 font-medium" onClick={() => openLesson(previous.id)}>
                 <ChevronLeft size={18} aria-hidden="true" /> Lesson {previous.number}
               </button>
             ) : <span />}
             {next ? (
-              <button type="button" className="app-transition tap-target inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 font-semibold text-primary-foreground" onClick={() => openLesson(next.id)}>
+              <button type="button" className="app-transition tap-target inline-flex items-center gap-2 rounded-full pill-lime px-5 py-2 font-semibold shadow-md" onClick={() => openLesson(next.id)}>
                 Lesson {next.number} <ChevronRight size={18} aria-hidden="true" />
               </button>
             ) : (
-              <button type="button" className="app-transition tap-target inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 font-semibold text-primary-foreground" onClick={() => openAssessment(currentModule.capstone.id)}>
+              <button type="button" className="app-transition tap-target inline-flex items-center gap-2 rounded-full pill-lime px-5 py-2 font-semibold shadow-md" onClick={() => openAssessment(currentModule.capstone.id)}>
                 Module capstone <ChevronRight size={18} aria-hidden="true" />
               </button>
             )}
@@ -253,7 +258,7 @@ export default function App() {
       )}
       <NavButton active={view.kind === 'review'} onClick={() => navigate({ kind: 'review' })} className="inline-flex shrink-0 items-center gap-2">
         <RotateCcw size={17} aria-hidden="true" /> Review
-        {reviewCount > 0 && <span className="rounded-full bg-primary px-2 py-0.5 text-xs text-primary-foreground" aria-label={`${reviewCount} items waiting`}>{reviewCount}</span>}
+        {reviewCount > 0 && <span className="rounded-full bg-primary px-2 py-0.5 text-xs text-[#F4F6F7]" aria-label={`${reviewCount} items waiting`}>{reviewCount}</span>}
       </NavButton>
       <NavButton active={view.kind === 'glossary'} onClick={() => navigate({ kind: 'glossary' })} className="inline-flex shrink-0 items-center gap-2">
         <Library size={17} aria-hidden="true" /> Glossary
@@ -267,18 +272,25 @@ export default function App() {
   return (
     <div className="min-h-dvh">
       <a href="#main-content" className="fixed left-4 top-3 z-50 -translate-y-24 rounded-lg bg-primary px-4 py-2 font-semibold text-primary-foreground focus:translate-y-0">Skip to main content</a>
-      <header className="border-b border-border bg-white">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
-          <button type="button" className="rounded-lg text-left" onClick={() => navigate({ kind: 'home' })} aria-label="AI Foundations course home">
-            <span className="block font-display text-xl font-extrabold tracking-tight text-primary">AI Foundations</span>
-            <span className="block text-xs font-semibold text-muted-foreground">{currentModule ? `Module ${currentModule.number} · ${currentModule.shortTitle}` : '11-module beginner course'}</span>
-          </button>
-          <p className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground">
-            <CheckCircle2 size={17} className={saveFailed ? 'text-[#a83232]' : 'text-[#176734]'} aria-hidden="true" />
-            {saveFailed ? 'Saving needs attention' : 'Saved on this device'}
+      <header className="bg-background">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 pb-2 pt-4 sm:px-6 lg:px-8">
+          <div className="flex min-w-0 items-center gap-3">
+            {view.kind !== 'home' && (
+              <button type="button" className="icon-round app-transition shrink-0 hover:brightness-105" onClick={goBack} aria-label="Go to previous screen">
+                <ArrowLeft size={20} aria-hidden="true" />
+              </button>
+            )}
+            <button type="button" className="tap-target min-w-0 rounded-2xl text-left" onClick={() => navigate({ kind: 'home' })} aria-label="AI Foundations course home">
+              <span className="block truncate font-display text-lg font-semibold tracking-tight text-foreground">AI Foundations</span>
+              <span className="block truncate text-xs font-medium text-muted-foreground">{currentModule ? `Module ${currentModule.number} · ${currentModule.shortTitle}` : '11-module beginner course'}</span>
+            </button>
+          </div>
+          <p className="chip inline-flex shrink-0 items-center gap-2 px-3 py-2 text-xs font-medium sm:text-sm" title={saveFailed ? 'Saving needs attention' : 'Saved on this device'}>
+            <CheckCircle2 size={16} className={saveFailed ? 'text-[#B42318]' : 'text-[#121E2E]'} aria-hidden="true" />
+            <span className="max-[379px]:sr-only">{saveFailed ? 'Saving needs attention' : 'Saved on this device'}</span>
           </p>
         </div>
-        <nav className="mx-auto flex max-w-[1440px] gap-1 overflow-x-auto px-3 pb-3 lg:hidden" aria-label="App sections">
+        <nav className="mx-auto flex max-w-[1440px] gap-2 overflow-x-auto px-4 py-3 lg:hidden" aria-label="App sections">
           {coreNavigation}
         </nav>
       </header>
@@ -307,7 +319,7 @@ export default function App() {
                     <>
                       {modules.map((module) => (
                         <NavButton key={module.id} active={false} onClick={() => openModule(module.id)} className="flex items-start gap-2 text-sm">
-                          <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-bold">{module.number}</span>
+                          <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-bold text-[#121E2E]">{module.number}</span>
                           <span>{module.shortTitle}</span>
                         </NavButton>
                       ))}
@@ -330,7 +342,7 @@ export default function App() {
         </main>
       </div>
 
-      <footer className="border-t border-border px-4 py-6 text-center text-sm text-muted-foreground">
+      <footer className="px-4 py-6 text-center text-sm text-muted-foreground">
         Complete AI Foundations course · Content last checked October 2026 · External source links require internet.
       </footer>
     </div>

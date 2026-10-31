@@ -15,9 +15,9 @@ export function Glossary({ lessons }: { lessons: Lesson[] }) {
 
   return (
     <div>
-      <header className="border-b border-border pb-7">
+      <header className="pb-4">
         <p className="font-semibold text-primary">Course glossary</p>
-        <h1 className="mt-2 text-3xl sm:text-4xl">Key terms</h1>
+        <h1 className="mt-2 text-[2.5rem] leading-[1.1] sm:text-6xl">Key terms</h1>
         <p className="mt-4 text-muted-foreground">{terms.length} terms from all {lessons.length} lessons.</p>
         <label className="relative mt-5 block max-w-xl">
           <span className="sr-only">Search glossary terms and definitions</span>
@@ -37,7 +37,7 @@ export function Glossary({ lessons }: { lessons: Lesson[] }) {
       ) : (
         <dl className="grid gap-4">
           {filtered.map((item) => (
-            <div key={`${item.lessonId}-${item.term}`} className="rounded-xl border border-border bg-white p-5">
+            <div key={`${item.lessonId}-${item.term}`} className="rounded-2xl bg-white p-5">
               <dt className="font-display text-lg font-bold">{item.term}</dt>
               <dd className="mt-2">{item.definition}</dd>
               <dd className="mt-2 text-sm font-semibold text-primary">{item.moduleNumber ? `Module ${item.moduleNumber} · ` : ''}Lesson {item.lessonNumber}</dd>
