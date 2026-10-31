@@ -79,12 +79,12 @@ export function QuestionCard({
                   : isWrongSelection
                     ? 'border-transparent status-error'
                     : isSelected
-                      ? 'border-[#121E2E] border-2 pill-lime font-medium'
-                      : 'border-[#AAB4BA] bg-[#F0F1F1] hover:border-[#121E2E]'
+                      ? 'border-[#1967D2] border-2 bg-[#E8F0FE] stripe-blue font-semibold'
+                      : 'border-[#202124] bg-white hover:bg-[#F1F3F4]'
               } ${disabled ? 'cursor-default' : 'cursor-pointer'}`}
             >
               <input
-                className="mt-1.5 h-5 w-5 shrink-0 accent-[#121E2E]"
+                className="mt-1.5 h-5 w-5 shrink-0 accent-[#1967D2]"
                 type="radio"
                 name={question.id}
                 value={index}
@@ -104,7 +104,7 @@ export function QuestionCard({
       {showCheckButton && !checked && (
         <button
           type="button"
-          className="app-transition tap-target mt-5 rounded-full bg-primary px-6 py-2.5 font-semibold text-primary-foreground hover:bg-[#22344a] disabled:opacity-45"
+          className="app-transition tap-target mt-5 btn-primary px-6 py-2.5"
           disabled={!answered}
           onClick={onCheck}
         >

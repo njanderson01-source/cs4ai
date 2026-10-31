@@ -10,7 +10,7 @@ function LessonSection({ number, title, children }: { number: number; title: str
   return (
     <section className="mt-4 rounded-2xl bg-white p-5 shadow-[0_10px_30px_-12px_rgb(18_30_46/0.45)] sm:p-7" aria-labelledby={`lesson-section-${number}`}>
       <h2 id={`lesson-section-${number}`} className="mb-4 text-xl sm:text-2xl">
-        <span className="mr-2 inline-block h-8 min-w-8 rounded-full pill-lavender px-2 text-center align-middle text-base leading-8">{number}.</span>{' '}{title}
+        <span className="mr-2 inline-block h-8 min-w-8 sq-badge px-2 text-center align-middle leading-8">{number}.</span>{' '}{title}
       </h2>
       <div className="lesson-copy reading-measure">{children}</div>
     </section>
@@ -74,7 +74,7 @@ export function LessonView({
         <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
           <span className="inline-flex items-center gap-1.5"><Clock3 size={17} aria-hidden="true" /> {lesson.minutes} minutes</span>
           <span>Last checked: {lesson.lastChecked}</span>
-          {completed && <span className="inline-flex items-center gap-1.5 font-semibold rounded-full pill-lime px-3 py-1"><CheckCircle2 size={17} aria-hidden="true" /> Completed</span>}
+          {completed && <span className="inline-flex items-center gap-1.5 font-semibold tag-green px-3 py-1"><CheckCircle2 size={17} aria-hidden="true" /> Completed</span>}
         </div>
         <p className="reading-measure mt-4 font-medium"><strong>AI evaluator relevance:</strong> {lesson.relevance}</p>
         {queuedForReview && (
@@ -114,7 +114,7 @@ export function LessonView({
       </LessonSection>
 
       <LessonSection number={6} title={`Try it — ${lesson.tryIt.title}`}>
-        <p className={`mb-4 inline-flex rounded-full px-3 py-1 text-sm font-semibold ${lesson.tryIt.label === 'In-app simulation' ? 'status-warning' : 'pill-lavender'}`}>
+        <p className={`mb-4 inline-flex rounded-full px-3 py-1 text-sm font-semibold ${lesson.tryIt.label === 'In-app simulation' ? 'tag-yellow' : 'tag-blue'}`}>
           {lesson.tryIt.label}
         </p>
         <ol className="list-decimal space-y-2 pl-6">
@@ -153,7 +153,7 @@ export function LessonView({
         </div>
         <button
           type="button"
-          className="app-transition tap-target mt-6 rounded-full bg-primary px-6 py-3 font-semibold text-[#F4F6F7] hover:bg-[#22344a] disabled:opacity-45"
+          className="app-transition tap-target mt-6 btn-primary px-6 py-3"
           disabled={!allChecked}
           onClick={complete}
         >

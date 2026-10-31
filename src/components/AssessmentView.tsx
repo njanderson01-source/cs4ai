@@ -102,7 +102,7 @@ export function AssessmentView({ assessment, lessons, attempts, eyebrow = 'Final
           <p className="text-sm text-muted-foreground" aria-live="polite">{answeredCount} of {assessment.questions.length} answered</p>
           <button
             type="button"
-            className="app-transition tap-target mt-2 w-full rounded-full pill-lime px-6 py-3 font-semibold shadow-md hover:brightness-105 disabled:opacity-45"
+            className="app-transition tap-target mt-2 w-full btn-primary px-6 py-3"
             disabled={!allAnswered}
             onClick={submit}
           >

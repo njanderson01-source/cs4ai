@@ -61,7 +61,7 @@ export function BackupControls({ progress, saveFailed, onImport }: BackupControl
         <p className="reading-measure mt-3 text-muted-foreground">Download a JSON file containing completed lessons, assessment attempts, review cards, and review-queue state. No account information or secrets are included.</p>
         <button
           type="button"
-          className="app-transition tap-target mt-5 inline-flex items-center gap-2 rounded-full pill-lime px-6 py-3 font-semibold shadow-md"
+          className="app-transition tap-target mt-5 inline-flex items-center gap-2 btn-primary px-6 py-3"
           onClick={exportBackup}
         >
           <Download size={19} aria-hidden="true" /> Export JSON backup

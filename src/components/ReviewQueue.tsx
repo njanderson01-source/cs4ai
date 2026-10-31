@@ -35,31 +35,31 @@ export function ReviewQueue({ progress, lessons, onOpenLesson, onMarkReviewed, o
         </p>
       </header>
 
-      <section className="surface-navy my-6 p-5 sm:p-6" aria-labelledby="lesson-reviews">
-        <div className="flex items-end justify-between gap-3"><h2 id="lesson-reviews" className="text-xl font-medium">Lessons to revisit</h2><span className="font-display text-3xl font-light" aria-hidden="true">{progress.lessonReviewQueue.length}</span></div>
+      <section className={`card-brutal my-6 bg-white p-5 sm:p-6 ${progress.lessonReviewQueue.length > 0 ? 'stripe-red' : 'stripe-green'}`} aria-labelledby="lesson-reviews">
+        <div className="flex items-end justify-between gap-3"><h2 id="lesson-reviews" className="text-xl font-bold">Lessons to revisit</h2><span className="font-display text-3xl font-extrabold" aria-hidden="true">{progress.lessonReviewQueue.length}</span></div>
         {progress.lessonReviewQueue.length === 0 ? (
-          <p className="mt-3 text-[#DDE3E6]">No lessons are waiting for review.</p>
+          <p className="mt-3 text-muted-foreground">No lessons are waiting for review.</p>
         ) : (
           <ul className="mt-3 grid">
             {progress.lessonReviewQueue.map((lessonId) => {
               const lesson = lessons.find((item) => item.id === lessonId)
               if (!lesson) return null
               return (
-                <li key={lessonId} className="flex gap-3 border-t border-white/10 py-4 first:border-t-0">
-                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#B9A8F5] text-[#121E2E]" aria-hidden="true"><BookOpen size={18} /></span>
+                <li key={lessonId} className="flex gap-3 border-t border-[#202124] py-4 first:border-t-0">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center sq-badge-red" aria-hidden="true"><BookOpen size={18} /></span>
                   <div className="min-w-0">
                   <p className="font-bold">{lesson.moduleNumber ? `Module ${lesson.moduleNumber} · ` : ''}Lesson {lesson.number}: {lesson.title}</p>
                   <div className="mt-3 flex flex-wrap gap-3">
                     <button
                       type="button"
-                      className="app-transition tap-target inline-flex items-center gap-2 rounded-full pill-lime px-4 py-2 font-semibold"
+                      className="app-transition tap-target inline-flex items-center gap-2 btn-primary px-4 py-2"
                       onClick={() => onOpenLesson(lessonId)}
                     >
                       <BookOpen size={17} aria-hidden="true" /> Open exact lesson
                     </button>
                     <button
                       type="button"
-                      className="app-transition tap-target inline-flex items-center gap-2 rounded-full border border-[#DDE3E6]/70 px-4 py-2 font-semibold text-[#F4F6F7]"
+                      className="app-transition tap-target inline-flex items-center gap-2 btn-secondary px-4 py-2"
                       onClick={() => onMarkReviewed(lessonId)}
                     >
                       <Check size={17} aria-hidden="true" /> Mark reviewed
@@ -77,7 +77,7 @@ export function ReviewQueue({ progress, lessons, onOpenLesson, onMarkReviewed, o
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 id="card-reviews" className="text-2xl">Cards due today</h2>
-            <p className="mt-2 inline-flex rounded-full pill-lavender px-3 py-1 text-sm font-semibold">{cards.length} {cards.length === 1 ? 'card' : 'cards'} remaining</p>
+            <p className="mt-2 inline-flex tag-blue px-3 py-1 text-sm font-semibold">{cards.length} {cards.length === 1 ? 'card' : 'cards'} remaining</p>
           </div>
           <span className="inline-flex items-center gap-2 text-sm text-muted-foreground"><CalendarDays size={17} aria-hidden="true" /> {today}</span>
         </div>
@@ -92,14 +92,14 @@ export function ReviewQueue({ progress, lessons, onOpenLesson, onMarkReviewed, o
                 <div className="mt-5 grid gap-3 sm:grid-cols-2">
                   <button
                     type="button"
-                    className="app-transition tap-target rounded-full border-2 border-[#B42318] bg-white px-5 py-3 font-semibold text-[#B42318]"
+                    className="app-transition tap-target btn-danger px-5 py-3"
                     onClick={() => onReviewCard(current, false)}
                   >
                     Forgot — restart at 1 day
                   </button>
                   <button
                     type="button"
-                    className="app-transition tap-target rounded-full bg-primary px-5 py-3 font-semibold text-primary-foreground"
+                    className="app-transition tap-target btn-primary px-5 py-3"
                     onClick={() => onReviewCard(current, true)}
                   >
                     Remembered — schedule next review
@@ -109,7 +109,7 @@ export function ReviewQueue({ progress, lessons, onOpenLesson, onMarkReviewed, o
             ) : (
               <button
                 type="button"
-                className="app-transition tap-target mt-5 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground"
+                className="app-transition tap-target mt-5 btn-primary px-6 py-3"
                 onClick={() => setAnswerShownFor(current.id)}
               >
                 Show answer
