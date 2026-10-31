@@ -8,7 +8,7 @@ import type { Lesson } from '@/types/learning'
 
 function LessonSection({ number, title, children }: { number: number; title: string; children: ReactNode }) {
   return (
-    <section className="mt-4 rounded-2xl bg-white p-5 shadow-[0_10px_30px_-12px_rgb(18_30_46/0.45)] sm:p-7" aria-labelledby={`lesson-section-${number}`}>
+    <section className={`mt-4 rounded-2xl bg-white p-5 sm:p-7 ${number % 2 === 0 ? 'shadow-red' : ''}`} aria-labelledby={`lesson-section-${number}`}>
       <h2 id={`lesson-section-${number}`} className="mb-4 text-xl sm:text-2xl">
         <span className="mr-2 inline-block h-8 min-w-8 sq-badge px-2 text-center align-middle leading-8">{number}.</span>{' '}{title}
       </h2>

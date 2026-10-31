@@ -112,10 +112,11 @@ export function ModuleHome({ module, progress, onOpenLesson, onOpenAssessment, o
                         onClick={() => onOpenAssessment(item.assessment.id)}
                       >
                         <span>
+                          <span className="mb-1 inline-block tag-red px-2 py-0.5 text-xs font-bold uppercase tracking-wide">{item.assessment.id === exam.id ? 'Exam' : 'Capstone'}</span>
                           <span className="block font-bold">{item.assessment.title}</span>
                           <span className="text-sm text-muted-foreground">{item.assessment.minutes} minutes · {item.assessment.passMark}% pass mark</span>
                         </span>
-                        {item.latest ? <span className="sq-badge-sm px-3 py-1 text-sm">{item.latest.score}%</span> : <ClipboardCheck aria-hidden="true" />}
+                        {item.latest ? <span className="tag-blue px-3 py-1 text-sm font-bold">{item.latest.score}%</span> : <ClipboardCheck aria-hidden="true" />}
                       </button>
                     ))}
                   </>

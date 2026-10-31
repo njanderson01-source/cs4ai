@@ -258,7 +258,7 @@ export default function App() {
       )}
       <NavButton active={view.kind === 'review'} onClick={() => navigate({ kind: 'review' })} className="inline-flex shrink-0 items-center gap-2">
         <RotateCcw size={17} aria-hidden="true" /> Review
-        {reviewCount > 0 && <span className="sq-badge-sm px-2 py-0.5 text-xs" aria-label={`${reviewCount} items waiting`}>{reviewCount}</span>}
+        {reviewCount > 0 && <span className="tag-outline px-2 py-0.5 text-xs font-bold" aria-label={`${reviewCount} items waiting`}>{reviewCount}</span>}
       </NavButton>
       <NavButton active={view.kind === 'glossary'} onClick={() => navigate({ kind: 'glossary' })} className="inline-flex shrink-0 items-center gap-2">
         <Library size={17} aria-hidden="true" /> Glossary
@@ -272,7 +272,7 @@ export default function App() {
   return (
     <div className="min-h-dvh">
       <a href="#main-content" className="fixed left-4 top-3 z-50 -translate-y-24 skip-link btn-primary px-4 py-2 focus:translate-y-0">Skip to main content</a>
-      <header className="border-b-[1.5px] border-[#202124] bg-white">
+      <header className="border-b-4 border-[#EA4335] bg-white">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 pb-2 pt-4 sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
             {view.kind !== 'home' && (

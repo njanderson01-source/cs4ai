@@ -90,7 +90,7 @@ export function CourseHome({ modules, courseCapstone, finalExam, progress, onOpe
       <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_300px] xl:items-start">
         <aside className="xl:sticky xl:top-8 xl:order-2" aria-label="Course progress summary">
           <p className="mb-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">Control panel</p>
-          <div className="card-stack" aria-label="Course stats">
+          <div className="card-stack shadow-red" aria-label="Course stats">
             <div className="rounded-2xl bg-white stripe-yellow p-4">
               <div className="flex items-baseline justify-between gap-3">
                 <p className="text-sm font-semibold">Lessons completed</p>
@@ -168,10 +168,11 @@ export function CourseHome({ modules, courseCapstone, finalExam, progress, onOpe
                 onClick={() => onOpenAssessment(assessment.id)}
               >
                 <span>
+                  <span className="mb-1 inline-block tag-red px-2 py-0.5 text-xs font-bold uppercase tracking-wide">{assessment.id === finalExam.id ? 'Exam' : 'Capstone'}</span>
                   <span className="block font-bold">{assessment.title}</span>
                   <span className="text-sm text-muted-foreground">{assessment.minutes} minutes · {assessment.questions.length} questions · {assessment.passMark}% pass mark</span>
                 </span>
-                {latest ? <span className="sq-badge-sm px-3 py-1 text-sm">{latest.score}%</span> : <ClipboardCheck aria-hidden="true" />}
+                {latest ? <span className="tag-blue px-3 py-1 text-sm font-bold">{latest.score}%</span> : <ClipboardCheck aria-hidden="true" />}
               </button>
             )
           })}

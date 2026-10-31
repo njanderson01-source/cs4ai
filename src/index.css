@@ -112,11 +112,11 @@
   }
   a:not([class*='btn-']):not(.skip-link):hover,
   a:not([class*='btn-']):not(.skip-link):focus-visible {
-    text-decoration-color: var(--blue-700);
+    text-decoration-color: var(--red);
     text-decoration-thickness: 5px;
   }
   a:not([class*='btn-']):not(.skip-link):active {
-    text-decoration-color: var(--red-700);
+    text-decoration-color: var(--ink);
     text-decoration-thickness: 5px;
   }
 
@@ -149,6 +149,10 @@
     .card-stack.sm\:grid-cols-3 > * + * { margin-top: 0; margin-left: -1.5px; }
   }
 
+  /* Red accent shadow for hero/primary panels (alternates with ink shadows) */
+  .shadow-red, .card-stack.shadow-red { box-shadow: 4px 4px 0 var(--red) !important; }
+  .lesson-alt > .bg-white.rounded-2xl:nth-of-type(even) { box-shadow: 4px 4px 0 var(--red); }
+
   /* 5px state stripes */
   .stripe-blue { border-left: 5px solid var(--blue) !important; }
   .stripe-green { border-left: 5px solid var(--green) !important; }
@@ -177,13 +181,14 @@
   .tag-green { background: var(--green); color: var(--ink); border: 1.5px solid var(--ink); }
   .tag-yellow { background: var(--yellow); color: var(--ink); border: 1.5px solid var(--ink); }
   .tag-blue { background: var(--blue-700); color: var(--white); border: 1.5px solid var(--ink); }
+  .tag-red { background: var(--red-700); color: var(--white); border: 1.5px solid var(--ink); }
   .tag-outline { background: var(--white); color: var(--ink); border: 1.5px solid var(--ink); }
 
-  /* Solid square badges. Brand blue/red only with large bold text (>=18.66px bold = WCAG large, 3.56/3.92:1);
-     small text uses the -700 variants (5.37/5.80:1). */
-  .sq-badge { display: inline-flex; align-items: center; justify-content: center; background: var(--blue); color: var(--white); font-weight: 800; font-size: 1.1875rem; line-height: 1; border: 1.5px solid var(--ink); }
+  /* Solid square number badges are RED. Brand red #EA4335 (3.92:1 with white) only with large bold text (>=18.66px bold = WCAG large, 3.56/3.92:1);
+     small squares use #C5221F (5.80:1). */
+  .sq-badge { display: inline-flex; align-items: center; justify-content: center; background: var(--red); color: var(--white); font-weight: 800; font-size: 1.1875rem; line-height: 1; border: 1.5px solid var(--ink); }
   .sq-badge-red { display: inline-flex; align-items: center; justify-content: center; background: var(--red); color: var(--white); font-weight: 800; font-size: 1.1875rem; line-height: 1; border: 1.5px solid var(--ink); }
-  .sq-badge-sm { display: inline-flex; align-items: center; justify-content: center; background: var(--blue-700); color: var(--white); font-weight: 700; border: 1.5px solid var(--ink); }
+  .sq-badge-sm { display: inline-flex; align-items: center; justify-content: center; background: var(--red-700); color: var(--white); font-weight: 700; border: 1.5px solid var(--ink); }
 
   .chip { background: var(--white); color: var(--ink); border: 1.5px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); }
 
@@ -197,7 +202,7 @@
 
   .nav-item { border: 1.5px solid var(--ink); background: var(--white); color: var(--ink); }
   .nav-item:hover { background: #E8F0FE; }
-  .nav-active { background: var(--blue-700) !important; color: var(--white) !important; box-shadow: 3px 3px 0 var(--ink); }
+  .nav-active { background: var(--red-700) !important; color: var(--white) !important; box-shadow: 3px 3px 0 var(--ink); }
 
   /* Status panels: white surface, state on 5px stripe */
   .status-success, .status-error, .status-warning {
