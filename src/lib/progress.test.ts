@@ -71,14 +71,14 @@ describe('progress persistence and backups', () => {
   })
 
   it('rejects invalid backups instead of replacing progress', () => {
-    expect(() => parseBackup('{"app":"other","data":{}}')).toThrow('valid AI Foundations backup')
+    expect(() => parseBackup('{"app":"other","data":{}}')).toThrow('valid cS4Ai backup')
     expect(() => parseBackup('not json')).toThrow()
     expect(() => parseBackup(JSON.stringify({
       app: 'ai-foundations',
       schemaVersion: 2,
       exportedAt: '2026-10-28T01:00:00.000Z',
       data: { ...createDefaultProgress(), assessmentAttempts: { broken: [null] } },
-    }))).toThrow('valid AI Foundations backup')
+    }))).toThrow('valid cS4Ai backup')
 
     for (const step of [-1, 6]) {
       expect(() => parseBackup(JSON.stringify({
@@ -89,7 +89,7 @@ describe('progress persistence and backups', () => {
           ...createDefaultProgress(),
           cards: { broken: { id: 'broken', lessonId: 'm1-l1', step, due: null } },
         },
-      }))).toThrow('valid AI Foundations backup')
+      }))).toThrow('valid cS4Ai backup')
     }
   })
 })

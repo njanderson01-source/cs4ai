@@ -30,7 +30,7 @@ export async function openLessonFromHome(page: Page, number: number, title: stri
 }
 
 export async function goHome(page: Page) {
-  await page.getByRole('button', { name: 'AI Foundations course home' }).click()
+  await page.getByRole('button', { name: 'cS4Ai course home' }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Build the foundations for AI evaluation work.' })).toBeVisible()
   await openModule1FromCourse(page)
 }

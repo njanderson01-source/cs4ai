@@ -49,7 +49,7 @@ export function lessonToPlainText(lesson: Lesson): string {
 
 export function buildAskPacket(lesson: Lesson, question: Question, answer: string): string {
   return [
-    'Please help me understand this AI Foundations lesson question and my answer.',
+    'Please help me understand this cS4Ai lesson question and my answer.',
     '',
     '=== LESSON ===',
     lessonToPlainText(lesson),

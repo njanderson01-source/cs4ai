@@ -77,7 +77,7 @@ export default function App() {
               : view.kind === 'glossary'
                 ? 'Glossary'
                 : 'Backup and restore'
-    document.title = `${page ?? 'AI Foundations'} · AI Foundations`
+    document.title = `${page ?? 'Home'} · cS4Ai`
   }, [view, currentLesson, currentModule, currentAssessment])
 
   function navigate(next: View) {
@@ -280,8 +280,8 @@ export default function App() {
                 <ArrowLeft size={20} aria-hidden="true" />
               </button>
             )}
-            <button type="button" className="tap-target min-w-0 rounded-2xl text-left" onClick={() => navigate({ kind: 'home' })} aria-label="AI Foundations course home">
-              <span className="block truncate font-display text-lg font-semibold tracking-tight text-foreground">AI Foundations</span>
+            <button type="button" className="tap-target min-w-0 rounded-2xl text-left" onClick={() => navigate({ kind: 'home' })} aria-label="cS4Ai course home">
+              <span className="block truncate font-display text-lg font-semibold tracking-tight text-foreground">cS4Ai</span>
               <span className="block truncate text-xs font-medium text-muted-foreground">{currentModule ? `Module ${currentModule.number} · ${currentModule.shortTitle}` : '11-module beginner course'}</span>
             </button>
           </div>
@@ -334,7 +334,7 @@ export default function App() {
           </div>
         </aside>
 
-        <main id="main-content" ref={mainRef} tabIndex={-1} className="min-w-0 max-w-4xl focus:outline-none" aria-label="AI Foundations content">
+        <main id="main-content" ref={mainRef} tabIndex={-1} className="min-w-0 max-w-4xl focus:outline-none" aria-label="cS4Ai content">
           {saveFailed && view.kind !== 'backup' && (
             <p className="status-error mb-5 rounded-xl p-4" role="alert">Automatic saving failed. Open Backup to export your progress and check browser storage permissions.</p>
           )}
@@ -343,7 +343,7 @@ export default function App() {
       </div>
 
       <footer className="px-4 py-6 text-center text-sm text-muted-foreground">
-        Complete AI Foundations course · Content last checked October 2026 · External source links require internet.
+        Complete cS4Ai course · Content last checked October 2026 · External source links require internet.
       </footer>
     </div>
   )

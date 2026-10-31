@@ -53,7 +53,7 @@ test('JSON export downloads a valid backup that restores through the file input'
   await fs.writeFile(badPath, JSON.stringify({ app: 'something-else', data: {} }))
   await openBackup(page)
   await page.locator('#backup-file').setInputFiles(badPath)
-  await expect(page.getByText('This is not a valid AI Foundations backup file.')).toBeVisible()
+  await expect(page.getByText('This is not a valid cS4Ai backup file.')).toBeVisible()
   const afterBadImport = await readStoredProgress(page)
   expect(afterBadImport.completedLessons).toContain('m1-l1')
 

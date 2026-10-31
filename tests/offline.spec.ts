@@ -12,7 +12,7 @@ test('PWA: app reloads offline once the service worker is active and controlling
     const response = await fetch(link.href)
     return response.json()
   })
-  expect(manifest?.name).toBe('AI Foundations')
+  expect(manifest?.name).toBe('cS4Ai')
   expect(manifest?.display).toBe('standalone')
 
   // Wait until the service worker is active AND controls this page (clientsClaim).
@@ -42,13 +42,13 @@ test('PWA: app reloads offline once the service worker is active and controlling
   await page.screenshot({ path: 'test-results/offline-lesson.png', fullPage: false })
 
   // The separate course capstone is bundled and works offline as a simulation.
-  await page.getByRole('button', { name: 'AI Foundations course home' }).click()
+  await page.getByRole('button', { name: 'cS4Ai course home' }).click()
   await page.getByRole('main').getByRole('button', { name: /Offline Course Capstone: Evaluate an AI Tool Setup/ }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Offline Course Capstone: Evaluate an AI Tool Setup' })).toBeVisible()
   await expect(page.locator('fieldset[data-question-id]')).toHaveCount(11)
 
   // The last module and final course exam are bundled too, not fetched on demand.
-  await page.getByRole('button', { name: 'AI Foundations course home' }).click()
+  await page.getByRole('button', { name: 'cS4Ai course home' }).click()
   await page.getByRole('main').getByRole('button', { name: /Cloud and AI Services Basics/ }).click()
   await page.getByRole('main').getByRole('button', { name: 'Lesson 1: Cloud Computing and AI Services' }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Lesson 1: Cloud Computing and AI Services' })).toBeVisible()
@@ -57,7 +57,7 @@ test('PWA: app reloads offline once the service worker is active and controlling
   await lastModuleQuestion.getByRole('button', { name: 'Check answer' }).click()
   await expect(lastModuleQuestion.getByRole('status')).toBeVisible()
 
-  await page.getByRole('button', { name: 'AI Foundations course home' }).click()
+  await page.getByRole('button', { name: 'cS4Ai course home' }).click()
   await page.getByRole('main').getByRole('button', { name: /Final Course Exam/ }).click()
   await expect(page.locator('fieldset[data-question-id]')).toHaveCount(22)
   for (const question of await page.locator('fieldset[data-question-id]').all()) {

@@ -22,7 +22,7 @@ test('cold load and main navigation have no console errors, page errors, or fail
   await page.getByRole('main').getByRole('button', { name: /Operating Systems and Software/ }).click()
   await page.getByRole('main').getByRole('button', { name: 'Lesson 1: What an Operating System Does' }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Lesson 1: What an Operating System Does' })).toBeVisible()
-  await page.getByRole('button', { name: 'AI Foundations course home' }).click()
+  await page.getByRole('button', { name: 'cS4Ai course home' }).click()
   await page.getByRole('main').getByRole('button', { name: /Offline Course Capstone: Evaluate an AI Tool Setup/ }).click()
   await expect(page.locator('fieldset[data-question-id]')).toHaveCount(11)
 

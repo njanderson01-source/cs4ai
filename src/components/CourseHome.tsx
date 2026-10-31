@@ -67,7 +67,7 @@ export function CourseHome({ modules, courseCapstone, finalExam, progress, onOpe
   return (
     <div>
       <section className="pb-6">
-        <p className="font-semibold text-primary">AI Foundations · Complete beginner course</p>
+        <p className="font-semibold text-primary">cS4Ai · Complete beginner course</p>
         <h1 className="mt-2 max-w-3xl text-[2.5rem] leading-[1.05] sm:text-6xl">Build the foundations for AI evaluation work.</h1>
         <p className="reading-measure mt-5 text-lg text-muted-foreground">
           Follow one fixed path from computer hardware to cloud and AI services. Short lessons, worked examples, immediate practice, and spaced review prepare you for entry-level evaluation and human–AI interaction work.

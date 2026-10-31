@@ -1,4 +1,4 @@
-# AI Foundations
+# cS4Ai
 
 An offline-first, frontend-only beginner course for entry-level AI evaluation and human–AI interaction work. The fixed path contains 11 modules, 55 short lessons, module capstones and exams, a separate offline course capstone, and a final course exam.
 

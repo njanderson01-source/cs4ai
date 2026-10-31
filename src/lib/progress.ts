@@ -151,9 +151,9 @@ export function parseBackup(raw: string): ProgressState {
     || parsed.app !== BACKUP_APP
     || (parsed.schemaVersion !== 1 && parsed.schemaVersion !== 2)
     || typeof parsed.exportedAt !== 'string') {
-    throw new Error('This is not a valid AI Foundations backup file.')
+    throw new Error('This is not a valid cS4Ai backup file.')
   }
   const restored = parseProgress(parsed.data)
-  if (!restored) throw new Error('This is not a valid AI Foundations backup file.')
+  if (!restored) throw new Error('This is not a valid cS4Ai backup file.')
   return restored
 }

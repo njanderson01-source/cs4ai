@@ -51,7 +51,7 @@ export function ModuleHome({ module, progress, onOpenLesson, onOpenAssessment, o
         <ArrowLeft size={17} aria-hidden="true" /> All modules
       </button>
       <section className="pb-6">
-        <p className="font-semibold text-primary">AI Foundations · Module {module.number}</p>
+        <p className="font-semibold text-primary">cS4Ai · Module {module.number}</p>
         <h1 className="mt-2 max-w-3xl text-[2.5rem] leading-[1.1] sm:text-6xl">{module.title}</h1>
         <p className="reading-measure mt-5 text-lg text-muted-foreground">{module.description}</p>
         <div className="mt-5 flex flex-wrap gap-3 text-sm font-semibold">

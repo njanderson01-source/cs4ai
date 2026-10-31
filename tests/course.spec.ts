@@ -16,18 +16,18 @@ test('complete course path opens Modules 2 and 11 and both course assessments', 
   await expect(main.getByRole('heading', { level: 1, name: 'Lesson 1: What an Operating System Does' })).toBeVisible()
   await expect(main.getByText(/Module 2 · Introduction to Fundamentals/)).toBeVisible()
 
-  await page.getByRole('button', { name: 'AI Foundations course home' }).click()
+  await page.getByRole('button', { name: 'cS4Ai course home' }).click()
   await main.getByRole('button', { name: /Cloud and AI Services Basics/ }).click()
   await expect(main.getByRole('heading', { level: 1, name: 'Cloud and AI Services Basics' })).toBeVisible()
   await expect(main.getByRole('button', { name: /Lesson 5: Case Study:/ })).toBeVisible()
 
-  await page.getByRole('button', { name: 'AI Foundations course home' }).click()
+  await page.getByRole('button', { name: 'cS4Ai course home' }).click()
   await main.getByRole('button', { name: /Offline Course Capstone: Evaluate an AI Tool Setup/ }).click()
   await expect(main.getByRole('heading', { level: 1, name: 'Offline Course Capstone: Evaluate an AI Tool Setup' })).toBeVisible()
   await expect(main.getByText('Course assessment · Offline simulation')).toBeVisible()
   await expect(page.locator('fieldset[data-question-id]')).toHaveCount(11)
 
-  await page.getByRole('button', { name: 'AI Foundations course home' }).click()
+  await page.getByRole('button', { name: 'cS4Ai course home' }).click()
   await main.getByRole('button', { name: /Final Course Exam/ }).click()
   await expect(page.locator('fieldset[data-question-id]')).toHaveCount(22)
   for (const question of await page.locator('fieldset[data-question-id]').all()) {

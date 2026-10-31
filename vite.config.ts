@@ -14,8 +14,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'pwa-192x192.png', 'pwa-512x512.png'],
       manifest: {
-        name: 'AI Foundations',
-        short_name: 'AI Foundations',
+        name: 'cS4Ai',
+        short_name: 'cS4Ai',
         description: 'Offline-first computer fundamentals for AI evaluation and human–AI interaction.',
         theme_color: '#F8F9FA',
         background_color: '#F8F9FA',
