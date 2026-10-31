@@ -95,13 +95,13 @@ export function CourseHome({ modules, courseCapstone, finalExam, progress, onOpe
               <p className="text-xs font-medium">Lessons completed</p>
               <p className="font-display text-xl font-semibold">{completedCount} / {allLessons.length}</p>
             </div>
-            <div className="flex-1 rounded-full pill-hatched px-4 py-3 text-foreground">
+            <div className="flex-1 rounded-full pill-lavender px-4 py-3 shadow-md">
               <p className="text-xs font-medium">Pass mark</p>
               <p className="font-display text-xl font-semibold">80%</p>
             </div>
           </div>
           <div className="rounded-2xl bg-white p-5">
-            <p className="text-sm font-semibold text-muted-foreground">Current path</p>
+            <p className="inline-flex rounded-full pill-lavender px-3 py-1 text-sm font-semibold">Current path</p>
             <p className="mt-1 font-display text-2xl font-semibold">{nextModule ? `Module ${nextModule.number}` : 'Course assessments'}</p>
             <p className="mt-2 text-sm text-muted-foreground">{nextModule?.title ?? 'Complete the final offline tasks'}</p>
             <p className="mt-2 text-sm text-muted-foreground">80% pass mark on every capstone and exam</p>
@@ -134,7 +134,7 @@ export function CourseHome({ modules, courseCapstone, finalExam, progress, onOpe
                   {moduleCompleted === module.lessons.length
                     ? <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full pill-lime px-3 py-1 text-xs font-semibold"><CheckCircle2 size={14} aria-label="All lessons completed" /> Completed</span>
                     : moduleCompleted > 0
-                      ? <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#C9D1D6] px-3 py-1 text-xs font-semibold"><span className="h-1.5 w-1.5 rounded-full bg-[#121E2E]" aria-hidden="true" /> In progress</span>
+                      ? <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full pill-lavender px-3 py-1 text-xs font-semibold"><span className="h-1.5 w-1.5 rounded-full bg-[#121E2E]" aria-hidden="true" /> In progress</span>
                       : <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#3E4F58] px-3 py-1 text-xs font-semibold text-[#3E4F58]">Not started <span className="sr-only">· Open</span></span>}
                 </button>
               </li>

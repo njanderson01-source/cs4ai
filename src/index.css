@@ -12,7 +12,8 @@
     --card-200: 0.781 0.018 234.6;      /* #ADBAC2 blue-gray card */
     --chip: 0.757 0.007 233.7;          /* #ACB1B4 pill chip */
     --navy-900: 0.232 0.036 255.9;      /* #121E2E dark panel */
-    --lime-400: 0.902 0.198 110.4;      /* #E7E900 accent (fill only) */
+    --lime-400: 0.902 0.198 110.4;      /* #E7E900 primary accent (fill only) */
+    --lavender-300: 0.776 0.112 293.5;  /* #B9A8F5 secondary accent (fill only) */
     --snow: 0.972 0.003 228.8;          /* #F4F6F7 */
     --snow-muted: 0.95 0.006 228;       /* #EAEEF0 */
     --ink-muted: 0.417 0.026 231.3;     /* #3E4F58 */
@@ -146,6 +147,13 @@
   .pill-lime {
     background: oklch(var(--lime-400));
     color: oklch(var(--navy-900));
+  }
+
+  .pill-lavender {
+    background: #B9A8F5;
+    color: oklch(var(--navy-900));
+    --foreground: var(--navy-900);
+    --muted-foreground: var(--navy-900);
   }
 
   .pill-outline {

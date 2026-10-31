@@ -94,7 +94,7 @@ export function ModuleHome({ module, progress, onOpenLesson, onOpenAssessment, o
           {stages.map((stage, stageIndex) => (
             <section key={stage} aria-labelledby={`home-stage-${module.id}-${stageIndex}`}>
               <h3 id={`home-stage-${module.id}-${stageIndex}`} className="flex items-center gap-3 text-xl">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full pill-lime font-display text-sm font-bold">{stageIndex + 1}</span>
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full pill-lavender font-display text-sm font-bold">{stageIndex + 1}</span>
                 {stage}
               </h3>
               <div className="mt-3 grid gap-2">

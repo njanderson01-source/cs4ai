@@ -10,7 +10,7 @@ function LessonSection({ number, title, children }: { number: number; title: str
   return (
     <section className="mt-4 rounded-2xl bg-white p-5 shadow-[0_10px_30px_-12px_rgb(18_30_46/0.45)] sm:p-7" aria-labelledby={`lesson-section-${number}`}>
       <h2 id={`lesson-section-${number}`} className="mb-4 text-xl sm:text-2xl">
-        <span className="mr-2 inline-block h-8 min-w-8 rounded-full pill-lime px-2 text-center align-middle text-base leading-8">{number}.</span>{' '}{title}
+        <span className="mr-2 inline-block h-8 min-w-8 rounded-full pill-lavender px-2 text-center align-middle text-base leading-8">{number}.</span>{' '}{title}
       </h2>
       <div className="lesson-copy reading-measure">{children}</div>
     </section>
@@ -114,7 +114,7 @@ export function LessonView({
       </LessonSection>
 
       <LessonSection number={6} title={`Try it — ${lesson.tryIt.title}`}>
-        <p className={`mb-4 inline-flex rounded-full px-3 py-1 text-sm font-semibold ${lesson.tryIt.label === 'In-app simulation' ? 'status-warning' : 'pill-lime'}`}>
+        <p className={`mb-4 inline-flex rounded-full px-3 py-1 text-sm font-semibold ${lesson.tryIt.label === 'In-app simulation' ? 'status-warning' : 'pill-lavender'}`}>
           {lesson.tryIt.label}
         </p>
         <ol className="list-decimal space-y-2 pl-6">

@@ -46,7 +46,7 @@ export function ReviewQueue({ progress, lessons, onOpenLesson, onMarkReviewed, o
               if (!lesson) return null
               return (
                 <li key={lessonId} className="flex gap-3 border-t border-white/10 py-4 first:border-t-0">
-                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#ADBAC2] text-[#121E2E]" aria-hidden="true"><BookOpen size={18} /></span>
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#B9A8F5] text-[#121E2E]" aria-hidden="true"><BookOpen size={18} /></span>
                   <div className="min-w-0">
                   <p className="font-bold">{lesson.moduleNumber ? `Module ${lesson.moduleNumber} · ` : ''}Lesson {lesson.number}: {lesson.title}</p>
                   <div className="mt-3 flex flex-wrap gap-3">
@@ -77,7 +77,7 @@ export function ReviewQueue({ progress, lessons, onOpenLesson, onMarkReviewed, o
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 id="card-reviews" className="text-2xl">Cards due today</h2>
-            <p className="mt-1 text-muted-foreground">{cards.length} {cards.length === 1 ? 'card' : 'cards'} remaining</p>
+            <p className="mt-2 inline-flex rounded-full pill-lavender px-3 py-1 text-sm font-semibold">{cards.length} {cards.length === 1 ? 'card' : 'cards'} remaining</p>
           </div>
           <span className="inline-flex items-center gap-2 text-sm text-muted-foreground"><CalendarDays size={17} aria-hidden="true" /> {today}</span>
         </div>

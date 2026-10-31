@@ -37,7 +37,7 @@ function NavButton({ active, onClick, children, className = '' }: NavButtonProps
       aria-current={active ? 'page' : undefined}
       onClick={onClick}
       className={`app-transition tap-target rounded-full px-4 py-2.5 text-left font-medium ${
-        active ? 'pill-lime shadow-md' : 'border border-[#DDE3E6]/60 text-foreground hover:bg-white/10'
+        active ? 'pill-lavender shadow-md' : 'border border-[#DDE3E6]/60 text-foreground hover:bg-white/10'
       } ${className}`}
     >
       {children}
