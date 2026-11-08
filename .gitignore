@@ -26,3 +26,11 @@ test-results
 playwright-report
 .vercel
 .env*
+
+# standard exclusions
+build
+.next
+out
+!.env.example
+__pycache__
+.venv
