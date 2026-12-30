@@ -1,4 +1,4 @@
-# AI Foundations — Complete Course Content Review
+# cS4Ai — Complete Course Content Review
 
 Scope: all 11 modules, 55 lessons, all module capstones and exams, the offline course capstone, and the final course exam.
 

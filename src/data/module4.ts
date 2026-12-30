@@ -1,7 +1,7 @@
 import type { Assessment, Lesson } from '@/types/learning'
 
 // Module 4 — Command Line Basics.
-// Drafted against the shared full-course plan (.work/full-course-plan.md).
+// Do not renumber IDs.
 // All command examples are safe: read-only (Get-Location, Get-ChildItem,
 // Get-Content, Get-Help, Get-Command, ipconfig, ping) or clearly reversible
 // (New-Item for a self-created practice folder; -WhatIf previews).

@@ -1,7 +1,7 @@
 import type { Assessment, Lesson } from '@/types/learning'
 
 // Module 10 — Version Control Basics.
-// Drafted against the shared full-course plan (.work/full-course-plan.md).
+// Do not renumber IDs.
 // Conceptual module: no Git installation, account, repository access, or live
 // service is required. All repositories, people, commits, keys, and scenarios
 // are invented and labeled simulated. No real credentials or secret-shaped

@@ -1,7 +1,7 @@
 import type { Assessment, Lesson } from '@/types/learning'
 
 // Module 5 — Network Basics.
-// Drafted against the shared full-course plan (.work/full-course-plan.md).
+// Do not renumber IDs.
 // All command examples are safe and read-only (ipconfig, ping) or clearly
 // reversible (restarting your own router; ipconfig /flushdns only clears a
 // cache). No security-weakening or destructive steps are instructed.

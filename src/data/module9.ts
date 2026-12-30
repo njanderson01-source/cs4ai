@@ -1,7 +1,7 @@
 import type { Assessment, Lesson } from '@/types/learning'
 
 // Module 9 — Accounts and Security Hygiene.
-// Drafted against the shared full-course plan (.work/full-course-plan.md).
+// Do not renumber IDs.
 // Educational account content only: this app has no accounts, and nothing here
 // asks the learner to create one. All names, emails, codes, and scenarios are
 // labeled simulations. No real credentials or secrets appear in this module.
