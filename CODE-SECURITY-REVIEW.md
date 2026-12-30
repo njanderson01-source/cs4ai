@@ -1,4 +1,4 @@
-# AI Foundations — Code and Security Review
+# cS4Ai — Code and Security Review
 
 Review date: 29 October 2026  
 Review target: shipped React/TypeScript source, production configuration, generated PWA output, persistence/backup paths, clipboard integration, and real-browser behavior.

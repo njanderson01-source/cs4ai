@@ -1,6 +1,6 @@
-# AI Foundations — Windows PowerShell Instructions
+# cS4Ai — Windows PowerShell Instructions
 
-These instructions run the complete app locally from the source ZIP. No account, API key, paid service, database, or backend is required.
+These instructions run the complete app locally from a clone or source ZIP. No account, API key, paid service, database, or backend is required.
 
 ## 1. Install the prerequisite
 
@@ -15,15 +15,17 @@ npm.cmd --version
 
 Using `npm.cmd` avoids PowerShell execution-policy issues that can affect `npm.ps1`.
 
-## 2. Extract the source ZIP
+## 2. Open the project folder
 
-This example assumes the ZIP is in your Downloads folder. Change the first path if you saved it elsewhere.
+If you cloned the repository, open that folder in PowerShell.
+
+If you downloaded a source ZIP, this example assumes the ZIP is in your Downloads folder. Change the first path if you saved it elsewhere.
 
 ```powershell
-$Zip = "$HOME\Downloads\AI-Foundations-Source.zip"
+$Zip = "$HOME\Downloads\cs4ai-source.zip"
 $Destination = "$HOME\Documents"
 Expand-Archive -LiteralPath $Zip -DestinationPath $Destination -Force
-Set-Location "$Destination\AI-Foundations"
+Set-Location "$Destination\cs4ai"
 ```
 
 The remaining commands assume this project folder is your current PowerShell directory.

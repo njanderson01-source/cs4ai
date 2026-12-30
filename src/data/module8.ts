@@ -1,7 +1,7 @@
 import type { Assessment, Lesson } from '@/types/learning'
 
 // Module 8 — Data Formats AI Work Uses.
-// Drafted against the shared full-course plan (.work/full-course-plan.md).
+// Do not renumber IDs.
 // All datasets, logs, file names, and scenarios are labeled simulations.
 // No real personal data, credentials, or secrets appear anywhere in this module.
 

@@ -34,3 +34,5 @@ out
 !.env.example
 __pycache__
 .venv
+coverage
+.vite

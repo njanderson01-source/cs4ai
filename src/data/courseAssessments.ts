@@ -1,7 +1,7 @@
 import type { Assessment } from '@/types/learning'
 
 // Course-level assessments — separate from any module's Stage 4.
-// Drafted against the shared full-course plan (.work/full-course-plan.md).
+// Do not renumber IDs.
 // Both assessments are entirely offline, labeled simulations: every product
 // name, device, file, log, message, and service is invented for practice.
 // No real credentials, secret-shaped values, prices, live services, or

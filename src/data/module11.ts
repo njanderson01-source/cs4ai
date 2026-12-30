@@ -1,7 +1,7 @@
 import type { Assessment, Lesson } from '@/types/learning'
 
 // Module 11 — Cloud and AI Services Basics.
-// Drafted against the shared full-course plan (.work/full-course-plan.md).
+// Do not renumber IDs.
 // Conceptual module: no accounts, no real credentials, no paid services, and
 // no live requests. No prices or product recommendations appear. All services,
 // configurations, and scenarios are invented and labeled simulated.

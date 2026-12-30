@@ -1,8 +1,7 @@
 import type { Assessment, Lesson } from '@/types/learning'
 
 // Module 1 — Hardware Basics for AI Work.
-// Content integrated verbatim (Markdown stripped to plain renderable text) from
-// the independently reviewed .work/module1-draft.md. Do not renumber IDs.
+// Do not renumber IDs.
 
 export const lessons: Lesson[] = [
   {

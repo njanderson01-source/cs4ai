@@ -1,4 +1,4 @@
-# AI Foundations — Requirements Audit
+# cS4Ai — Requirements Audit
 
 Audit date: 29 October 2026  
 Scope: complete shipped source in `AI-Foundations-Source.zip` and the production build used by the preview.

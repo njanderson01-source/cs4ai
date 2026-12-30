@@ -3,7 +3,7 @@ import { capstone, exam, lessons } from './module1'
 import { reviewTargetsForOption } from '@/lib/review'
 import type { Assessment, Lesson, Question } from '@/types/learning'
 
-// Content-integrity tests for the Module 1 checkpoint (reviewed .work/module1-draft.md).
+// Content-integrity tests for the Module 1 checkpoint.
 // These tests lock the approved structure: 5 lessons (m1-l1..m1-l5), 3 quick checks
 // per lesson, a 5-question capstone, a 10-question exam, 80% pass marks, and all
 // required lesson sections.

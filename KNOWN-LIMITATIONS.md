@@ -1,4 +1,4 @@
-# AI Foundations — Known Limitations
+# cS4Ai — Known Limitations
 
 These constraints are intentional boundaries or unresolved non-blocking limitations in the 29 October 2026 delivery.
 
